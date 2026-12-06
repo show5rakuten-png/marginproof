@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mhV7wdWrte12Rx9TEQ7ddarA+4BZ98V0YiuSv+swnfM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><title>MarginProof · Table disclosure check</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#152139;font:16px/1.5 "Segoe UI",Arial,sans-serif;--blue:#244ae1;--red:#ae351d;--green:#086853;--line:#dbe0e9}button,select,input,textarea{font:inherit;color:inherit}button,select{font-size:14px;font-weight:600;background:white;padding:9px 15px;border:1px solid #c9d0dd;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:var(--blue);filter:brightness(.97)}:focus-visible{outline:3px solid #7951cf;outline-offset:2px}.wrap{max-width:1176px;width:93%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar,.brand,.toolbar,.head,.legend,footer,.line{display:flex;align-items:center;gap:12px}.bar{min-height:72px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750;margin-right:auto;gap:10px}.local{font-size:13px;color:var(--green);margin-right:12px}.dark{background:#152139;color:white;border-color:#152139}.intro{margin:34px 0 26px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:750;color:#54627a}.blue{color:var(--blue)}h1{font:normal clamp(36px,4.2vw,60px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:9px 0 10px}.intro p{font-size:18px;margin:0;color:#47546a}.toolbar{margin-bottom:16px;flex-wrap:wrap}.toolbar label{font-size:14px;font-weight:600}.toolbar select{margin-left:6px}.toolbar label:nth-child(2){margin-left:auto}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(335px,1fr);gap:20px;align-items:start}.card,details,dialog{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #1e315006}.card{padding:26px;min-width:0}.head,footer,.line{justify-content:space-between}.head{align-items:start}h2{font-size:24px;line-height:1.26;letter-spacing:-.65px;margin:6px 0;overflow-wrap:anywhere}.chip,.flag{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;background:#eef1f6}.chip{white-space:nowrap}p,li{color:#495770}p{margin:10px 0 16px}.sheet p,.result p{font-size:15px}.scroll{overflow:auto;padding:4px 2px}table{width:100%;border-spacing:0;table-layout:auto;font-variant-numeric:tabular-nums;text-align:center}th,td{padding:6px;border-bottom:1px solid #e2e6ed;min-width:64px;height:49px}th{font-size:14px;font-weight:600;overflow-wrap:anywhere}th:first-child{text-align:left;padding-left:12px}thead th{background:#f1f4f9;color:#39465d;height:41px}tfoot th,td:last-child{background:#edf1fa;font-weight:700;color:#263c6c}tfoot th{border:0;font-size:16px}td{font:600 17px Consolas,monospace}td button{width:100%;padding:6px 9px;font:700 17px Consolas,monospace;border:1px dashed currentColor}.bad{color:var(--red);background:#ffede5}.good{color:var(--green);background:#e1f6ef}.picked{outline:2px solid currentColor;outline-offset:1px}.legend{font-size:13px;color:#506078;flex-wrap:wrap;margin-top:15px}.legend b{padding:2px 6px;border-radius:4px}.result{border-top:4px solid var(--red);padding-top:23px}.result.pass{border-top-color:var(--green)}.flag{letter-spacing:1px;font-size:11px;text-transform:uppercase}.metric{font:normal 58px/1.15 Georgia,serif;letter-spacing:-2px;margin:12px 0 2px;color:var(--red)}.pass .metric{color:var(--green)}.sub{font-size:14px;color:#54627a}.math,pre{background:#f4f6fa;border-radius:9px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 17px/1.5 Consolas,monospace}.primary{background:var(--blue);color:white;border:1px solid var(--blue)}#actions button,.primary{width:100%;font-size:16px;padding:12px;margin-top:9px}#actions{margin-top:12px}#changes:not(:empty){border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:14px;overflow-wrap:anywhere}.note,footer{font-size:13px;color:#536078;margin:18px 0}.note strong{color:#253854}details{padding:14px 20px;border-radius:10px}summary{cursor:pointer;font-weight:600;font-size:14px}#list button{margin:10px 6px 0 0;overflow-wrap:anywhere;max-width:100%}footer{margin:26px 0}input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}.line{font-size:14px}.line output{font-weight:750;font-size:21px;color:var(--green)}.small{font-size:13px!important}dialog{width:min(540px,94vw);padding:26px;color:inherit}dialog::backdrop{background:#0e1b35a3}.close{float:right;font-size:22px;padding:1px 10px;margin-left:10px}dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0}input[type=file]{max-width:100%}textarea{width:100%;height:158px;padding:12px;white-space:pre;font:15px/1.5 Consolas,monospace}#error{color:var(--red)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.textbtn{padding:5px 9px;color:var(--blue);font-size:13px}.proof{color:var(--green);font-weight:650}.math small{font:13px "Segoe UI",sans-serif;display:block;margin-top:5px;color:#495770}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toolbar label:nth-child(2){margin-left:0}.intro{margin:22px 0}.card{padding:19px}.bar{gap:8px}.local{display:none}}
+@media(max-width:570px){.wrap{width:94%}.bar{flex-wrap:wrap;padding:12px 0}.brand{font-size:19px;gap:5px}.brand svg{width:25px}.bar button{font-size:12px;padding:7px}.intro p{font-size:16px}.toolbar{gap:8px}.toolbar select{max-width:73vw;padding:6px}.toolbar label:nth-child(2){font-size:12px}.card{padding:15px}h2{font-size:20px}.head{gap:4px}.chip{padding:4px;font-size:11px}th,td{min-width:38px;padding:3px;font-size:13px;height:40px}th:first-child{padding-left:2px}td button{padding:4px 2px;font-size:15px}tfoot th{font-size:13px}.metric{font-size:44px}.layout{gap:12px}.legend{gap:6px}.sheet p{margin:6px 0}.intro h1{font-size:34px}.intro{margin:16px 0}.toolbar button{padding:5px 8px}.eyebrow{font-size:10px}}
+
+.used,td.used,tfoot th.used,td.used:last-child{color:#812e18;background:#fff2e9;box-shadow:inset 0 -2px #e28260}.math small{line-height:1.6}.result details{margin-top:10px}
+#compact{display:none}@media(max-width:900px){#compact:not(:empty){display:block;margin-top:12px;font-weight:600;color:var(--green);overflow-wrap:anywhere}}
+
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}.compare div{background:#edf1fa;border-radius:9px;text-align:center;padding:11px 2px;color:#374763;font-size:13px}.compare b{display:block;font:normal 29px Georgia;overflow-wrap:anywhere;margin-top:7px}.compare div:last-child,.risk{background:#ffede5;color:#9c2d15}.pass .compare div:last-child{background:#def4ec;color:#086853}.prior{padding:14px 16px;background:#eff3ff;border-radius:10px;margin-top:18px;overflow-wrap:anywhere;font-size:14px}.prior p{margin:7px 0 0}.unknown{padding:8px 10px;border-radius:6px;background:#fff4d5;color:#624505;font-weight:650;font-size:14px}.risk{padding:8px}.intro{margin:22px 0}h1{font-size:clamp(32px,4vw,50px)}#report{margin-bottom:10px}#summary{overflow:auto}#prior{height:110px}.result p{margin:10px 0}.sheet{padding-bottom:18px}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#244ae1"/><path d="M8 8h7v7H8zm11 0h7v7h-7zM8 19h7v7H8z" fill="white"/><path d="M18 23l3 3 6-8" fill="none" stroke="#ceff94" stroke-width="3"/></svg>MarginProof</div><span class="local">● &nbsp;Runs locally</span><button id="guide">How it works</button><button id="import" class="dark">Import CSV</button></div></header>
+<main class="wrap"><div class="intro"><div class="eyebrow blue">STATISTICAL DISCLOSURE CHECK</div>
+<h1>What can a reader piece together?</h1><p>Check a draft against an earlier release. Find the smallest change that keeps the totals.</p></div>
+<div class="toolbar"><label>Table <select id="sample"><option value="3">Two releases · start here</option><option value="4">Two releases · narrow range</option><option value="0">School grants · sample</option><option value="1">Linked totals · harder sample</option><option value="2" disabled>Imported table</option></select></label>
+<label>Minimum possibilities per hidden cell <select id="goal" aria-label="Minimum possibilities per hidden cell"></select></label><button id="reset">Reset</button><button id="forget" hidden>Clear import</button></div>
+<div class="layout"><section class="card sheet"><div class="head"><div><div class="eyebrow" id="stage"></div><h2 id="tableTitle"></h2></div><span class="chip" id="tag"></span></div>
+<p id="hint"></p><div class="scroll" tabindex="0" role="region" aria-label="Count table, scroll horizontally if needed"><table id="grid"></table></div>
+<div id="compact"></div><div class="legend" id="legend"></div><div id="changes"></div><div id="evidence"></div>
+</section><section class="card result" aria-label="Disclosure finding"><div id="finding"></div><div id="actions"></div></section></div>
+<div class="note"><strong>Scope</strong> &nbsp; Only current draft masks are tested. Prior evidence must describe the identical population, categories and period. Other releases, known masking rules or outside facts can narrow these ranges. Review before sharing.</div>
+<details id="report"><summary>Before and after · internal audit</summary><div id="summary"></div><button id="json">Download summary JSON</button><p class="small">No labels, cell values, ranges or file names. Keep this aggregate report internal.</p></details><details id="audit"><summary>Inspect all hidden cells</summary><div id="list"></div></details>
+<footer>MarginProof &nbsp; / &nbsp; Bon Studio <span>GenHacks 2026</span></footer>
+<div class="sr" id="status" role="status"></div></main>
+<dialog id="help"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Read the table like an outsider</h2><p>The first example combines two fictional releases. Compare the three ranges. A question mark hides a count. Readers can still use the totals and facts from an earlier release.</p><ol><li>Choose a minimum number of possible values. Three is an illustrative setting, not a privacy standard.</li><li>Inspect a marked cell. MarginProof fits the visible counts and totals with integer network flow, then finds the lowest and highest feasible values. Every integer in between is possible.</li><li>Find a fix. The search tries one, two, then three extra masks, in table order. The first solution hides the fewest additional cells within this model. All hidden cells must meet the goal individually.</li><li>Move the slider. Each position is a complete example consistent with the same release. Values in different cells cannot necessarily be chosen independently.</li></ol><p>You can export a masked CSV and an internal summary. Keep the inspection screen private. The tool cannot detect identity disclosure, unmodeled releases, unentered constraints, knowledge of how masks were selected, or legal compliance. The app processes inputs locally. Hosting providers can log page visits. Browser history, extensions and downloaded files are outside this check.</p></dialog>
+<dialog id="loader"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Check a draft release</h2><p>Use UTF-8 CSV with 2–6 rows and 2–6 columns of counts. Include labels and exact totals as shown. Replace sensitive counts with <b>?</b> before importing. Never include individual records.</p><label>Choose a local file <input type="file" id="file" accept=".csv,text/csv"></label><label for="source">Or edit the CSV here</label><textarea id="source" spellcheck="false" autocorrect="off" autocomplete="off"></textarea><label for="prior">Optional prior knowledge · paste matching CSV</label><p class="small">Only combine the same population, period and definitions. Match labels, order and totals exactly. Use ? for unknown, 0 for a structural zero, a number for a published count, or inclusive bounds such as 0..9. Choosing a new file clears this field. When pasting a draft, replace or clear the prior below.</p><textarea id="prior" spellcheck="false" autocomplete="off"></textarea><p id="error" role="alert"></p><button id="load" class="primary">Check table</button></dialog>
+<dialog id="review"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Review the masked draft</h2><p>This file includes labels, visible counts, question marks and exact totals. The CSV omits prior evidence. Supply it again when rechecking. Check labels, prior releases and known masking rules. Even knowing how extra masks were chosen could narrow the range. Passing this test alone does not establish privacy.</p><pre id="preview"></pre><button class="primary" id="save">Download draft CSV</button></dialog>
+<script>'use strict';
+// Pure functions shared by the offline UI and the CI checker.
+// Cells are row-major. null is a suppressed nonnegative integer.
+const MP = (() => {
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  function check(ok,message){if(!ok)throw Error(message)}
+  function csvRows(s){
+    s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+    let out=[],row=[],v='',quoted=false,end=false;
+    for(let i=0;i<=s.length;i++){
+      let c=i===s.length?'\n':s[i];
+      if(quoted){
+        if(c==='"'){if(s[i+1]==='"'){v+='"';i++}else{quoted=false;end=true}}
+        else v+=c;
+      }else if(c===','||c==='\n'){
+        row.push(v.trim());v='';end=false;
+        if(c==='\n'){out.push(row);row=[]}
+      }else if(c==='"'&&!v&&!end)quoted=true;
+      else{check(!end&&c!=='"','Check CSV quotation marks.');v+=c}
+    }
+    check(!quoted,'Unclosed CSV quote.');return out;
+  }
+  function read(s,evidence=false){
+    check(s.length<=32000,'Use a CSV under 32,000 characters.');
+    const rows=csvRows(s),m=rows.length-2,n=rows[0].length-2;
+    check(m>=2&&m<=6&&n>=2&&n<=6,'Use 2–6 rows and 2–6 columns of counts, plus headers and totals.');
+    check(rows.every(r=>r.length===n+2),'Each line needs the same number of fields.');
+    check(/^total$/i.test(rows[0][n+1])&&/^total$/i.test(rows[m+1][0]),'Label the last row and column Total.');
+    const body=rows.slice(1,-1),R=body.map(r=>r[0]),C=rows[0].slice(1,-1),title=rows[0][0]||'Group';
+    for(const a of [R,C])check(new Set(a.map(x=>x.toLowerCase())).size===a.length&&!a.some(x=>/^total$/i.test(x)),'Use distinct labels other than Total.');
+    check([title,...R,...C].every(x=>x&&x.length<=36&&!/^[=+\-@＝＋－＠]/u.test(x)&&!/[;\p{Cc}\p{Cf}\uFFFD]/u.test(x)),'Use short, nonempty labels without formulas or control characters.');
+    function num(x){check(/^\d{1,9}$/.test(x),'Use whole counts up to 999999999. Mark hidden cells with ? and include exact totals.');return Number(x)}
+    const intervals=[];
+    const a=body.flatMap(r=>r.slice(1,-1).map(x=>{
+      if(evidence){
+        const pair=x==='?'?[0,999999999]:x.includes('..')?x.split('..').map(num):[num(x),num(x)];
+        check(pair.length===2&&pair[0]<=pair[1],'Invalid prior interval. Use L..U, an integer or ?.');
+        intervals.push(pair);return null;
+      }
+      return x==='?'?null:num(x);
+    }));
+    check(a.includes(null),'Replace at least one body count with ? before checking.');
+    const t={m,n,title,R,C,a,rt:body.map(r=>num(r[n+1])),ct:rows[m+1].slice(1,-1).map(num)};
+    check(sum(t.rt)===sum(t.ct)&&sum(t.rt)===num(rows[m+1][n+1]),'Row, column and grand totals must agree.');
+    t.bounds=evidence?intervals:a.map(()=>[0,999999999]);
+    t.x=complete(t);return t;
+  }
+  function parse(s,prior=''){
+    const t=read(s);if(!prior.trim())return t;
+    const q=read(prior,true);
+    for(const key of ['title','R','C','rt','ct'])check(JSON.stringify(q[key])===JSON.stringify(t[key]),'Prior labels, order and exact totals must match the draft.');
+    t.bounds=q.bounds;t.prior=true;t.x=complete(t);return t;
+  }
+  function alone(t,prior){
+    const u={...t};
+    if(prior)u.a=t.a.map(()=>null);
+    else u.bounds=t.a.map(()=>[0,999999999]);
+    u.x=complete(u);return u;
+  }
+  function report(before,after,goal){
+    function summary(t){
+      const a=audit(t,goal);
+      return {hidden:a.length,exact:a.filter(b=>b.lo===b.hi).length,narrow:a.filter(b=>!b.ok&&b.lo!==b.hi).length,meetingGoal:a.filter(b=>b.ok).length};
+    }
+    return {model:'integer-margins-v2',scope:'Current draft masks only',priorIncluded:!!before.prior,minimumPossibilities:goal,
+      before:summary(before),after:summary(after),extraMasks:hidden(after).length-hidden(before).length,
+      publicationSafety:'INDETERMINATE',review:'Internal summary. Check other releases, selection rules and labels. Summary counts can themselves be informative.'};
+  }
+  function csv(t){
+    return [[t.title,...t.C,'Total'],...t.R.map((r,i)=>[r,...t.a.slice(i*t.n,(i+1)*t.n).map(v=>v??'?'),t.rt[i]]),['Total',...t.ct,sum(t.rt)]]
+      .map(r=>r.map(x=>/[",]/.test(String(x))?'"'+String(x).replaceAll('"','""')+'"':x).join(',')).join('\r\n')+'\r\n';
+  }
+  // Edmonds–Karp with explicit reverse arcs. Opposing original arcs remain distinct.
+  function graph(N){
+    const g=Array.from({length:N},()=>[]);
+    function edge(i,j,cap){
+      const f={to:j,cap},b={to:i,cap:0};f.rev=b;b.rev=f;g[i].push(f);g[j].push(b);return f;
+    }
+    function flow(s,d,limit){
+      let sent=0;
+      while(sent<limit){
+        const path=Array(N).fill(null),q=[s];path[s]=true;
+        for(let i=0;i<q.length&&!path[d];i++)for(const e of g[q[i]])if(e.cap>0&&!path[e.to]){path[e.to]=e;q.push(e.to)}
+        if(!path[d])break;
+        let v=limit-sent;
+        for(let i=d;i!==s;i=path[i].rev.to)v=Math.min(v,path[i].cap);
+        for(let i=d;i!==s;i=path[i].rev.to){const e=path[i];e.cap-=v;e.rev.cap+=v}
+        sent+=v;
+      }
+      return sent;
+    }
+    return {edge,flow};
+  }
+  function complete({m,n,a,rt,ct,bounds}){
+    const r=rt.slice(),c=ct.slice(),S=m+n,D=S+1,G=graph(D+1);
+    a.forEach((v,k)=>{
+      const [l,h]=bounds[k],base=v??l;
+      check(base>=l&&base<=h,'A visible count contradicts prior evidence.');
+      r[Math.floor(k/n)]-=base;c[k%n]-=base;
+    });
+    const err='No table fits these counts and totals. Check every row and column.';
+    check([...r,...c].every(x=>x>=0),err);
+    r.forEach((v,i)=>G.edge(S,i,v));c.forEach((v,j)=>G.edge(m+j,D,v));
+    const edges=a.map((v,k)=>v===null?G.edge(Math.floor(k/n),m+k%n,bounds[k][1]-bounds[k][0]):null);
+    check(G.flow(S,D,sum(r))===sum(r),err);
+    return a.map((v,k)=>v??(bounds[k][0]+edges[k].rev.cap));
+  }
+  // Vary a target by sending compensating flow through all OTHER masked cells.
+  // Any alternative completion differs by such a circulation, so these bounds are tight.
+  function move(t,k,sign,limit=Infinity){
+    const {m,n,x,a}=t;check(a[k]===null,'Choose a hidden cell.');
+    const G=graph(m+n),i=Math.floor(k/n),j=m+k%n;
+    const edges=a.map((v,h)=>{
+      if(v!==null||h===k)return null;
+      const p=Math.floor(h/n),q=m+h%n;
+      return [G.edge(p,q,t.bounds[h][1]-x[h]),G.edge(q,p,x[h]-t.bounds[h][0])];
+    });
+    const amount=G.flow(sign>0?j:i,sign>0?i: j,Math.min(limit,sign>0?t.bounds[k][1]-x[k]:x[k]-t.bounds[k][0]));
+    const y=x.map((v,h)=>edges[h]?v+edges[h][0].rev.cap-edges[h][1].rev.cap:v);
+    y[k]+=sign*amount;return y;
+  }
+  function range(t,k){return [move(t,k,-1)[k],move(t,k,1)[k]]}
+  function witness(t,k,value){
+    check(Number.isSafeInteger(value),'Choose an integer.');
+    const d=value-t.x[k],y=move(t,k,Math.sign(d),Math.abs(d));
+    check(y[k]===value,'Outside the feasible range.');return y;
+  }
+  const hidden=t=>t.a.flatMap((v,k)=>v===null?[k]:[]);
+  const mask=(t,extra)=>({...t,a:t.a.map((v,k)=>extra.includes(k)?null:v)});
+  function audit(t,goal){
+    check(Number.isInteger(goal)&&goal>=2&&goal<=10,'Choose 2–10 possible values.');
+    return hidden(t).map(k=>{const [lo,hi]=range(t,k);return {k,lo,hi,ok:hi-lo+1>=goal}});
+  }
+  function repair(t,goal){
+    const bad=audit(t,goal).filter(b=>!b.ok);
+    if(!bad.length)return {extra:[],tried:0};
+    const visible=t.a.flatMap((v,k)=>v===null?[]:[k]);
+    let tried=0;
+    function search(start,left,extra){
+      if(left){
+        for(let i=start;i<=visible.length-left;i++){
+          const result=search(i+1,left-1,[...extra,visible[i]]);
+          if(result)return result;
+        }
+        return null;
+      }
+      tried++;
+      const u=mask(t,extra),ids=hidden(u);
+      // A singleton in either margin is necessarily exact.
+      const r=Array(t.m).fill(0),c=Array(t.n).fill(0);
+      for(const k of ids){r[Math.floor(k/t.n)]++;c[k%t.n]++}
+      if(r.includes(1)||c.includes(1))return null;
+      // Old passing ranges can only grow. Check failed and newly hidden cells.
+      for(const k of [...bad.map(b=>b.k),...extra]){
+        const [l,h]=range(u,k);if(h-l+1<goal)return null;
+      }
+      return extra;
+    }
+    for(let size=1;size<=3;size++){const extra=search(0,size,[]);if(extra)return {extra,tried}}
+    return {extra:null,tried};
+  }
+  // Find a readable subtraction certificate. A row set minus a column set
+  // cancels all interior cells. Only one unknown may cross this cut.
+  function explain(t,k){
+    const {m,n,a,rt,ct}=t;
+    let best=null;
+    for(let r=0;r<1<<m;r++)for(let c=0;c<1<<n;c++){
+      const sign=h=>((r>>Math.floor(h/n))&1)-((c>>(h%n))&1),s=sign(k);
+      if(!s||a.some((v,h)=>h!==k&&v===null&&sign(h)))continue;
+      const terms=[];
+      rt.forEach((v,i)=>{if((r>>i)&1)terms.push([s,v,t.R[i]+' total','row',i])});
+      ct.forEach((v,j)=>{if((c>>j)&1)terms.push([-s,v,t.C[j]+' total','col',j])});
+      a.forEach((v,h)=>{if(v!==null&&sign(h))terms.push([-s*sign(h),v,t.R[Math.floor(h/n)]+' / '+t.C[h%n],'cell',h])});
+      if(!best||terms.length<best.length)best=terms.sort((a,b)=>b[0]-a[0]);
+    }
+    return best;
+  }
+  return {parse,alone,report,csv,range,witness,hidden,mask,audit,repair,explain};
+})();
+if(typeof module!=='undefined')module.exports=MP;
+
+const samples=["Campus,Travel,Meals,Books,Other,Total\nNorth,?,14,9,7,32\nEast,12,8,16,6,42\nSouth,8,11,10,5,34\nWest,6,9,7,11,33\nTotal,28,42,42,29,141\n","Campus,Travel,Meals,Books,Other,Total\nNorth,?,?,?,7,32\nEast,?,?,16,6,42\nSouth,8,11,?,?,34\nWest,6,9,?,?,33\nTotal,28,42,42,29,141\n","Campus,Arts,Music,Sport,Total\nNorth,?,?,18,40\nEast,?,?,18,60\nWest,17,18,25,60\nTotal,46,53,61,160\n","Campus,Arts,Music,Sport,Total\nNorth,0..9,10..13,?,40\nEast,?,?,?,60\nWest,?,?,?,60\nTotal,46,53,61,160\n","Campus,Arts,Music,Sport,Total\nNorth,0..9,10..14,?,40\nEast,?,?,?,60\nWest,?,?,?,60\nTotal,46,53,61,160\n"];
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let original,t,findings,k,proposal=null,show=false,imported=null;
+const goal=()=>Number($('goal').value);
+const label=i=>esc(t.R[Math.floor(i/t.n)])+' / '+esc(t.C[i%t.n]);
+const pass=()=>findings.every(b=>b.ok);
+const selected=()=>findings.find(b=>b.k===k);
+const fixed=()=>Boolean(proposal?.extra?.length);
+const announce=s=>$('status').textContent=s;
+for(let i=2;i<=10;i++)$('goal').add(new Option(String(i),String(i)));
+$('goal').value='3';
+function reset(){
+  const id=Number($('sample').value);
+  original=id===2?imported:id>=3?MP.parse(samples[2],samples[id]):MP.parse(samples[id]);
+  t=original;proposal=null;show=false;calculate();
+}
+function calculate(prefer){
+  findings=MP.audit(t,goal());
+  k=prefer??(findings.find(b=>!b.ok)||findings[0]).k;
+  render();announce($('finding').innerText);
+}
+function choose(i){
+  k=i;show=show&&selected().hi>selected().lo;render();
+}
+function grid(value){
+  const y=show?MP.witness(t,k,value):t.a;
+  if(show){
+    const sums=(a)=>a.reduce((s,v)=>s+v,0);
+    if(y[k]!==value||y.some((v,i)=>!Number.isSafeInteger(v)||v<t.bounds[i][0]||v>t.bounds[i][1]||(t.a[i]!==null&&v!==t.a[i]))||
+      t.rt.some((v,i)=>sums(y.slice(i*t.n,(i+1)*t.n))!==v)||t.ct.some((v,j)=>sums(y.filter((_,i)=>i%t.n===j))!==v))
+      throw Error('Completion failed the independent totals check.');
+  }
+  const trace=!show&&selected().hi===selected().lo?MP.explain(t,k)||[]:[];
+  const used=(kind,i)=>trace.some(x=>x[3]===kind&&x[4]===i)?' class="used"':'';
+  const heads=[t.title,...t.C,'Total'].map(x=>'<th scope="col">'+esc(x)+'</th>').join('');
+  let rows='';
+  for(let i=0;i<t.m;i++){
+    let cells='';
+    for(let j=0;j<t.n;j++){
+      const h=i*t.n+j,b=findings.find(x=>x.k===h);
+      const button=b?'<button data-cell="'+h+'" aria-pressed="'+(k===h)+'" aria-label="'+label(h)+', '+(show?'example '+y[h]:'hidden')+', '+(b.ok?'meets goal':'below goal')+'" class="'+(b.ok?'good':'bad')+(k===h?' picked':'')+'">'+(y[h]??'?')+'</button>':y[h];
+      cells+='<td'+used('cell',h)+'>'+button+'</td>';
+    }
+    rows+='<tr><th scope="row">'+esc(t.R[i])+'</th>'+cells+'<td'+used('row',i)+'>'+t.rt[i]+'</td></tr>';
+  }
+  $('grid').innerHTML='<thead><tr>'+heads+'</tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th scope="row">Total</th>'+[...t.ct,t.rt.reduce((a,b)=>a+b,0)].map((v,j)=>'<th'+used('col',j)+'>'+v+'</th>').join('')+'</tr></tfoot>';
+}
+function equation(){
+  const terms=MP.explain(t,k);
+  if(!terms)return '<p>Every feasible allocation forces this count. Even the smallest and largest possible values coincide under the entered constraints.</p>';
+  const formula=terms.map(([s,v],i)=>(s>0?(i?' + ':''):' − ')+v).join('');
+  const simple=terms.filter(x=>x[0]>0).length===1;
+  if(!simple){
+    const lines=terms.filter(x=>x[3]!=='cell').map(([sign,total,name,kind,i])=>{
+      const known=t.a.filter((v,h)=>v!==null&&(kind==='row'?Math.floor(h/t.n):h%t.n)===i);
+      const rem=known.reduce((v,a)=>v-a,total);
+      return {sign,rem,detail:esc(name)+' &minus; visible = '+rem};
+    });
+    const side=s=>'('+lines.filter(x=>x.sign===s).map(x=>x.rem).join(' + ')+')';
+    return '<p>Subtract visible counts from each total. Combine the remaining sums so the other hidden cells cancel.</p><div class="math">'+side(1)+' − '+side(-1)+' = '+selected().lo+'<small>'+lines.map(x=>x.detail).join('<br>')+'</small></div><details><summary>Full subtraction</summary>'+formula+' = '+selected().lo+'</details>';
+  }
+  return '<p>Subtract the visible counts from the '+esc(terms[0][2])+'. Only one value fits.</p><div class="math">'+formula+' = '+selected().lo+'</div>';
+}
+function render(){
+  const b=selected(),ok=pass(),count=b.hi-b.lo+1,failed=findings.filter(x=>!x.ok).length;
+  const sample=$('sample').value,kind=sample==='2'?'Imported counts':t.prior?'Students by program':'School support grants';
+  $('stage').textContent=show?'POSSIBLE COMPLETION':fixed()?'REVISED DRAFT':'RELEASE PREVIEW';
+  $('tableTitle').textContent=kind;
+  $('tag').textContent=sample==='2'?'Local CSV':'Synthetic data';
+  $('hint').textContent=show?'Shown for inspection only. Move the slider to change the highlighted counts.':sample==='1'&&!fixed()?'Every row and column hides at least two counts. One count still leaks.':'A question mark replaces a count in the draft. Select one to inspect it.';
+  $('legend').innerHTML=show?'<span class="proof">✓ All totals and visible counts match</span><span>Colored numbers are hypothetical.</span>':'<span><b class="bad">?</b> Below goal</span><span><b class="good">?</b> Meets goal</span><span>'+findings.length+' of '+t.a.length+' counts hidden</span>'+(b.lo===b.hi&&MP.explain(t,k)?'<span><b class="used">123</b> Used in calculation</span>':'');
+  $('changes').innerHTML=fixed()?'<strong>Minimum change · '+proposal.extra.length+' more hidden</strong><br>'+proposal.extra.map(label).join(' &nbsp;·&nbsp; ')+'<br><span class="sub">'+proposal.tried+' candidate sets checked. All totals retained.</span>':'';
+  $('forget').hidden=imported===null;
+  $('finding').parentElement.classList.toggle('pass',ok);
+  const flag=ok?'Range goal met · model only':failed+' of '+findings.length+' below goal';
+  const fmt=([l,h])=>l===h?String(l):l+'–'+h;
+  const metric=fmt([b.lo,b.hi]);
+  const compare=t.prior?'<div class="compare"><div>Draft alone<b>'+fmt(MP.range(MP.alone(t,false),k))+'</b></div><div>Prior alone<b>'+fmt(MP.range(MP.alone(t,true),k))+'</b></div><div>Together<b>'+metric+'</b></div></div>':'';
+  const samplePair=sample==='3'||sample==='4';
+  $('evidence').innerHTML=t.prior?'<div class="prior"><strong>Earlier public evidence</strong><br>'+t.bounds.flatMap(([l,h],i)=>l===0&&h===999999999?[]:[label(i)+' &nbsp; <b>'+fmt([l,h])+'</b>']).join(' &nbsp; · &nbsp; ')+(samplePair?'<p class="small">Fictional enrollment counts. The under-ten denominator rule comes from DC OSSE policy, p. 2. The Music interval is invented. This exercise covers only selected rules.</p>':'')+'</div>':'<p class="small">Draft only. No earlier evidence supplied.</p>';
+  const report=MP.report(original,t,goal());
+  $('summary').innerHTML='<p>Publication safety is indeterminate. '+(t.prior?'One aligned evidence table included.':'Draft alone.')+' Minimum possibilities per cell = '+goal()+'.</p><table><thead><tr><th>Stage</th><th>Exact</th><th>Narrow</th><th>Meet goal</th></tr></thead><tbody>'+['before','after'].map(s=>'<tr><th>'+s+'</th><td>'+report[s].exact+'</td><td>'+report[s].narrow+'</td><td>'+report[s].meetingGoal+'</td></tr>').join('')+'</tbody></table><p>'+report.extraMasks+' extra masks. After reflects the current preview.</p>';
+  let html='<span class="flag '+(ok?'good':'bad')+'">'+flag+'</span><h2>'+label(k)+'</h2>'+(compare||'<div class="metric">'+metric+'</div>')+'<div class="sub">'+(count===1?'Exact count recoverable':count.toLocaleString('en-US')+' possible whole counts')+'</div>';
+  if(count===1)html+=samplePair&&k===0&&!fixed()?'<p>North has 40 students. Sport accounts for 18, leaving 22. Music is at most 13, so Arts must be at least 9. The earlier release caps Arts at 9.</p><div class="math">40 − 18 − 13 = 9</div>':equation();
+  else if(show)html+='<div class="line"><label for="slide">Try a possible count</label><output id="val" for="slide">'+b.lo+'</output></div><input id="slide" type="range" min="'+b.lo+'" max="'+b.hi+'" value="'+b.lo+'"><div class="line"><span>'+b.lo+'</span><span>'+b.hi+'</span></div><p class="small">Each position gives a table consistent with the same public numbers.</p>';
+  else html+='<p>Every integer in this range fits the visible counts and totals. Compare possible tables to see why.</p>';
+  if(!b.ok&&count>1)html+='<p class="risk">Too narrow. More than one count fits, but fewer than '+goal()+' do.</p>';
+  if(ok)html+='<div class="proof">'+(findings.length===1?'The hidden cell has':'All '+findings.length+' hidden cells have')+' at least '+goal()+' possibilities.</div>';
+  else if(proposal?.extra===null)html+='<p>No fix with up to three extra masks ('+proposal.tried+' sets checked). Combine categories or withhold more data, then retest.</p>';
+  else html+='<p class="small">Search up to three extra masks. Each hidden cell needs at least '+goal()+' possible values.</p>';
+  $('finding').innerHTML=html+'<div class="unknown">Publication safety · Indeterminate</div>';
+  const action=(id,title,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'">'+title+'</button>';
+  $('actions').innerHTML=(!ok&&proposal===null?action('fix','Find smallest fix →',true):'')+
+    (count>1?action('toggle',show?'Back to masked table':'Explore possible tables →',ok&&!show):'')+
+    (ok?action('export','Review masked CSV',show):'')+(fixed()?action('undo','Undo fix'):'');
+  $('list').innerHTML=findings.map(x=>'<button data-cell="'+x.k+'" class="'+(x.ok?'good':'bad')+'">'+label(x.k)+' · '+x.lo+'–'+x.hi+(x.ok?' ✓':' · below goal')+'</button>').join('');
+  grid(b.lo);
+  $('compact').innerHTML=show?'<label for="mini">'+label(k)+' · example <output id="mv" for="mini">'+b.lo+'</output></label><input type="range" id="mini" min="'+b.lo+'" max="'+b.hi+'" value="'+b.lo+'">':'';
+  if(show)for(const id of ['slide','mini'])$(id).oninput=e=>{
+    const v=Number(e.target.value);$('slide').value=$('mini').value=v;$('val').value=$('mv').value=v;grid(v)
+  };
+}
+$('forget').onclick=()=>{imported=null;$('source').value='';$('prior').value='';$('file').value='';$('preview').textContent='';$('sample').querySelector('[value="2"]').disabled=true;$('sample').value='0';reset()};
+$('sample').onchange=reset;$('goal').onchange=reset;$('reset').onclick=reset;
+$('guide').onclick=()=>$('help').showModal();
+$('import').onclick=()=>{$('source').value=MP.csv(original);
+  $('prior').value=original===imported?imported.priorText||'':(original.prior?samples[Number($('sample').value)]:'');$('file').value='';$('error').textContent='';$('loader').showModal()};
+$('file').onchange=async()=>{
+  const f=$('file').files[0];if(!f)return;$('prior').value='';$('error').textContent='Prior evidence cleared for the new file. Paste matching evidence below if needed.';
+  $('source').value='';$('load').disabled=true;
+  try{if(f.size>128000)throw Error();const s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(s.length>32000)throw Error();$('source').value=s}
+  catch{$('error').textContent='Choose a UTF-8 file up to 32,000 characters.'}
+  finally{$('load').disabled=false}
+};
+$('load').onclick=()=>{
+  try{imported=MP.parse($('source').value,$('prior').value);imported.priorText=$('prior').value;$('sample').querySelector('[value="2"]').disabled=false;$('sample').value='2';$('loader').close();reset()}
+  catch(e){$('error').textContent='Indeterminate. '+e.message+' The previous table remains unchanged.'}
+};
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  if(btn.dataset.cell!==undefined){choose(Number(btn.dataset.cell));document.querySelector('.picked').focus();return}
+  switch(btn.id){
+    case 'json':{
+      const body=JSON.stringify(MP.report(original,t,goal()),null,2);
+      const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='internal-summary.json';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);break;
+    }
+    case 'fix':{
+      proposal=MP.repair(t,goal());show=false;
+      if(fixed())t=MP.mask(t,proposal.extra);
+      calculate(k);($('toggle')||$('reset')).focus({preventScroll:true});break;
+    }
+    case 'toggle':show=!show;render();if(show&&$('mini').offsetWidth)$('mini').focus();else ($('slide')||$('toggle')).focus({preventScroll:true});break;
+    case 'undo':reset();$('fix')?.focus({preventScroll:true});break;
+    case 'export':$('preview').textContent=MP.csv(t);$('review').showModal();break;
+    case 'save':{
+      if(!pass())return;
+      const url=URL.createObjectURL(new Blob([MP.csv(t)],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download='masked-draft.csv';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);$('review').close();break;
+    }
+  }
+});
+reset();
+</script></body></html>

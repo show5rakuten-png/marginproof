@@ -1,0 +1,21 @@
+{
+  "networkx": "3.7",
+  "tables": 332,
+  "paired_ranges": 1564,
+  "enumerated_small_tables": 300,
+  "small_witnesses": 1338,
+  "repair_decisions": 302,
+  "all_candidate_sets": 3824,
+  "optimal_extra": {
+    "none": 277,
+    "2": 9,
+    "3": 13,
+    "0": 2,
+    "1": 1
+  },
+  "mismatches": 0,
+  "median_ms_three_warm_runs": {
+    "node": 8.18,
+    "networkx": 495.83
+  }
+}

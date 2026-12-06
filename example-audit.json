@@ -1,0 +1,21 @@
+{
+  "model": "integer-margins-v2",
+  "scope": "Current draft masks only",
+  "priorIncluded": true,
+  "minimumPossibilities": 3,
+  "before": {
+    "hidden": 4,
+    "exact": 4,
+    "narrow": 0,
+    "meetingGoal": 0
+  },
+  "after": {
+    "hidden": 6,
+    "exact": 0,
+    "narrow": 0,
+    "meetingGoal": 6
+  },
+  "extraMasks": 2,
+  "publicationSafety": "INDETERMINATE",
+  "review": "Internal summary. Check other releases, selection rules and labels. Summary counts can themselves be informative."
+}
